@@ -18,21 +18,50 @@ export const site = {
     email: "", // optional: shown publicly as a mailto link if set
     resume: "", // optional, e.g. "/resume.pdf" (put the file in /public)
   },
-  skills: [
-    "React",
-    "TypeScript",
-    "JavaScript (ES6+)",
-    "Next.js (App Router)",
-    "Redux & Context API",
-    "React Hook Form",
-    "Material UI & Material React Table",
-    "REST API integration",
-    "SSR / SSG / ISR",
-    "Technical SEO",
-    "Jest & React Testing Library",
-    "Node.js & Express",
-    "CI/CD & GitHub Actions",
-    "Docker & Azure",
+  /** Shows the "Open to new roles" badge in the hero. Set to false to hide it. */
+  openToWork: true,
+  highlights: [
+    { value: "4.5+", label: "Years building with React & TypeScript" },
+    { value: "1,000+", label: "Active users on a platform I built" },
+    { value: "~90%", label: "Manual effort removed by that platform" },
+    { value: "~40%", label: "Annual cost savings from automation" },
+  ],
+  skillGroups: [
+    {
+      title: "Frontend",
+      skills: [
+        "React",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "Next.js (App Router)",
+        "Redux",
+        "Context API",
+        "React Hook Form",
+        "Material UI",
+        "Material React Table",
+        "Tailwind CSS",
+      ],
+    },
+    {
+      title: "Frontend engineering",
+      skills: [
+        "Component architecture",
+        "State management",
+        "SSR / SSG / ISR",
+        "Technical SEO",
+        "Core Web Vitals",
+        "REST API integration",
+        "Form architecture",
+      ],
+    },
+    {
+      title: "Testing & quality",
+      skills: ["Jest", "React Testing Library", "ESLint", "Prettier", "Chrome DevTools"],
+    },
+    {
+      title: "Backend & DevOps",
+      skills: ["Node.js", "Express", "PostgreSQL", "Docker", "Azure", "GitHub Actions", "CI/CD"],
+    },
   ],
   experience: [
     {

@@ -52,7 +52,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   if (!project) notFound();
 
   return (
-    <article className="py-12">
+    <article className="pt-16 sm:pt-20">
       <JsonLdScript data={projectJsonLd(project)} />
 
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
@@ -61,25 +61,25 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
         </Link>
       </nav>
 
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">{project.name}</h1>
+      <h1 className="text-gradient mt-6 text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
       <p className="mt-3 text-lg text-muted">{project.description}</p>
 
-      <dl className="mt-8 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-        <div>
+      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border text-sm sm:grid-cols-4">
+        <div className="bg-card p-5">
           <dt className="text-muted">Language</dt>
-          <dd className="font-medium">{project.language ?? "N/A"}</dd>
+          <dd className="mt-1 text-lg font-semibold">{project.language ?? "N/A"}</dd>
         </div>
-        <div>
+        <div className="bg-card p-5">
           <dt className="text-muted">Stars</dt>
-          <dd className="font-medium">{project.stars}</dd>
+          <dd className="mt-1 text-lg font-semibold">{project.stars}</dd>
         </div>
-        <div>
+        <div className="bg-card p-5">
           <dt className="text-muted">Forks</dt>
-          <dd className="font-medium">{project.forks}</dd>
+          <dd className="mt-1 text-lg font-semibold">{project.forks}</dd>
         </div>
-        <div>
+        <div className="bg-card p-5">
           <dt className="text-muted">Last updated</dt>
-          <dd className="font-medium">
+          <dd className="mt-1 text-lg font-semibold">
             <time dateTime={project.updatedAt}>
               {dateFormat.format(new Date(project.updatedAt))}
             </time>
@@ -90,7 +90,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       {project.topics.length > 0 && (
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Topics">
           {project.topics.map((topic) => (
-            <li key={topic} className="rounded-full bg-chip px-3 py-1 text-xs">
+            <li key={topic} className="rounded-full border border-border bg-chip px-3 py-1 text-xs font-medium">
               {topic}
             </li>
           ))}
@@ -100,14 +100,14 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href={project.repoUrl}
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          className="bg-gradient-accent rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
         >
           View code on GitHub
         </a>
         {project.liveUrl && (
           <a
             href={project.liveUrl}
-            className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:border-accent"
+            className="rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-accent"
           >
             Live demo
           </a>

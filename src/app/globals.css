@@ -1,25 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #4b5563;
-  --border: #e5e7eb;
+/*
+ * Design tokens. Components only use these names (bg-card, text-muted,
+ * border-border…), so the whole theme changes from this one block.
+ * The theme is set on <html data-theme> by the inline script in layout.tsx;
+ * the media query is the fallback when JavaScript is off.
+ */
+:root,
+[data-theme="light"] {
+  --background: #f8f8fb;
+  --foreground: #0f1222;
+  --muted: #555e70;
+  --border: #e4e4ec;
   --card: #ffffff;
-  --chip: #f3f4f6;
-  --accent: #2563eb;
+  --chip: #f1f0f7;
+  --accent: #6d28d9;
+  --accent-2: #0e7490;
+  --glow-1: rgb(139 92 246 / 0.18);
+  --glow-2: rgb(34 211 238 / 0.14);
+  --grid: rgb(15 18 34 / 0.05);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0f17;
-    --foreground: #e5e7eb;
-    --muted: #9ca3af;
-    --border: #1f2937;
-    --card: #111827;
-    --chip: #1f2937;
-    --accent: #60a5fa;
+  :root:not([data-theme]) {
+    --background: #07080f;
+    --foreground: #e8eaf2;
+    --muted: #9aa3b5;
+    --border: rgb(255 255 255 / 0.09);
+    --card: rgb(255 255 255 / 0.035);
+    --chip: rgb(255 255 255 / 0.06);
+    --accent: #a78bfa;
+    --accent-2: #22d3ee;
+    --glow-1: rgb(139 92 246 / 0.28);
+    --glow-2: rgb(34 211 238 / 0.16);
+    --grid: rgb(255 255 255 / 0.045);
+    color-scheme: dark;
   }
+}
+
+[data-theme="dark"] {
+  --background: #07080f;
+  --foreground: #e8eaf2;
+  --muted: #9aa3b5;
+  --border: rgb(255 255 255 / 0.09);
+  --card: rgb(255 255 255 / 0.035);
+  --chip: rgb(255 255 255 / 0.06);
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --glow-1: rgb(139 92 246 / 0.28);
+  --glow-2: rgb(34 211 238 / 0.16);
+  --grid: rgb(255 255 255 / 0.045);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -30,12 +62,14 @@
   --color-card: var(--card);
   --color-chip: var(--chip);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky header */
 }
 
 body {
@@ -43,11 +77,63 @@ body {
   color: var(--foreground);
 }
 
-/* Makes the whole project card clickable via the title link's ::after. */
-article.group {
-  position: relative;
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
-article.group a::after {
+
+/* Soft glow + fading grid behind the top of every page. Pure CSS, no images. */
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 10%, var(--glow-2), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--foreground) 10%, var(--accent) 55%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-accent {
+  background-image: linear-gradient(100deg, var(--accent), var(--accent-2));
+}
+
+/* Theme toggle icon: shows the theme you'd switch TO. */
+.icon-sun,
+[data-theme="light"] .icon-moon {
+  display: block;
+}
+.icon-moon,
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* Makes the whole project card clickable via the title link's ::after. */
+.card-link::after {
   content: "";
+  position: absolute;
   inset: 0;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

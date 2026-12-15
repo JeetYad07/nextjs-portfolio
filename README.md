@@ -4,15 +4,17 @@ My personal portfolio, built to show how I approach a production Next.js site: s
 
 **Live:** https://your-name.vercel.app <!-- TODO: replace after deploying -->
 
-![Home page](docs/home.png)
+| Dark | Light |
+| --- | --- |
+| ![Home page, dark theme](docs/home-dark.png) | ![Home page, light theme](docs/home.png) |
 
 ## Lighthouse
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
-| `/` | 99 | 100 | 100 | 100 |
+| `/` | 100 | 100 | 100 | 100 |
 | `/projects` | 96–100 | 100 | 100 | 100 |
-| `/projects/[slug]` | 99 | 100 | 100 | 100 |
+| `/projects/[slug]` | 100 | 100 | 100 | 100 |
 
 <!-- TODO: after deploying, run Lighthouse on the live URL (Chrome DevTools → Lighthouse) and add a screenshot at docs/lighthouse.png -->
 
@@ -20,7 +22,7 @@ My personal portfolio, built to show how I approach a production Next.js site: s
 
 - **Next.js 16** (App Router, React Server Components, Cache Components)
 - **TypeScript** (strict mode)
-- **Tailwind CSS v4**, with light and dark themes that follow the OS setting
+- **Tailwind CSS v4** with a token-based theme: light and dark mode follow the OS setting, plus a toggle that's saved per visitor and applied before first paint (no flash, no hydration mismatch, zero icon-library weight)
 - **GitHub REST API** as the data source for projects
 - **Jest + React Testing Library** for unit and component tests
 - **GitHub Actions** CI: lint → type-check → test → build

@@ -24,7 +24,7 @@ export function personJsonLd(): JsonLd {
     alumniOf: { "@type": "CollegeOrUniversity", name: site.education.school },
     address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
     sameAs,
-    knowsAbout: site.skills,
+    knowsAbout: site.skillGroups.flatMap((g) => g.skills),
   };
 }
 

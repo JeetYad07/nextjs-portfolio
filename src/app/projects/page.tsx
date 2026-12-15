@@ -31,8 +31,11 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage(props: PageProps<"/projects">) {
   return (
-    <section className="py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+    <section className="pt-16 sm:pt-20">
+      <p className="font-mono text-xs font-medium tracking-widest text-accent">PROJECTS /</p>
+      <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+        Things I&apos;ve <span className="text-gradient">built</span>
+      </h1>
       <p className="mt-2 text-muted">
         Pulled from the GitHub REST API and refreshed every hour.
       </p>
@@ -46,7 +49,7 @@ export default function ProjectsPage(props: PageProps<"/projects">) {
         </Suspense>
         <button
           type="submit"
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          className="bg-gradient-accent rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
         >
           Search
         </button>
@@ -67,7 +70,7 @@ function SearchInput({ defaultValue = "" }: { defaultValue?: string }) {
       type="search"
       defaultValue={defaultValue}
       placeholder="Try: typescript, ui, react"
-      className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none focus:border-accent"
+      className="w-full rounded-full border border-border bg-card px-5 py-2.5 text-sm outline-none backdrop-blur transition focus:border-accent focus:ring-4 focus:ring-accent/15"
     />
   );
 }
@@ -111,7 +114,7 @@ function ResultsSkeleton() {
   return (
     <ul className="mt-10 grid gap-4 sm:grid-cols-2" aria-hidden="true">
       {Array.from({ length: 4 }, (_, i) => (
-        <li key={i} className="h-36 animate-pulse rounded-xl bg-chip" />
+        <li key={i} className="h-52 animate-pulse rounded-2xl bg-chip" />
       ))}
     </ul>
   );
