@@ -26,7 +26,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
-      className="grid size-9 place-items-center rounded-full border border-border bg-card text-muted transition hover:border-accent hover:text-foreground"
+      className="grid size-9 place-items-center rounded-md text-graphite hover:bg-surface hover:text-ink"
     >
       <SunIcon className="icon-sun" />
       <MoonIcon className="icon-moon" />

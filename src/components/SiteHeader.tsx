@@ -1,42 +1,26 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
-  { href: "/#experience", label: "Experience" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/projects", label: "Projects" },
+  { href: "/#work", label: "Work", mobile: true },
+  { href: "/#experience", label: "Experience", mobile: false },
+  { href: "/projects", label: "Projects", mobile: true },
 ];
-
-const initials = site.name
-  .split(" ")
-  .map((part) => part[0])
-  .join("")
-  .slice(0, 2);
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <span
-            aria-hidden="true"
-            className="bg-gradient-accent grid size-8 place-items-center rounded-lg text-sm font-bold text-white"
-          >
-            {initials}
-          </span>
-          <span className="sr-only sm:not-sr-only">{site.name}</span>
+    <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <Link href="/" className="whitespace-nowrap font-semibold hover:text-ultramarine">
+          {site.name}
         </Link>
-        <div className="flex items-center gap-1 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-4">
           <nav aria-label="Main">
-            <ul className="flex items-center text-sm">
+            <ul className="flex items-center gap-4 text-[15px] sm:gap-6">
               {nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="rounded-full px-2.5 py-1.5 text-muted transition hover:bg-chip hover:text-foreground sm:px-3"
-                  >
+                <li key={item.href} className={item.mobile ? undefined : "hidden sm:block"}>
+                  <Link href={item.href} className="text-graphite hover:text-ink">
                     {item.label}
                   </Link>
                 </li>
@@ -52,66 +36,33 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {site.name} · Built with Next.js, TypeScript & Tailwind CSS ·{" "}
-          <a
-            href={`${site.links.github}/nextjs-portfolio`}
-            className="underline underline-offset-4 hover:text-foreground"
-          >
-            Source
-          </a>
-        </p>
-        <SocialLinks variant="icons" />
-      </div>
+    <footer className="mx-auto mt-32 w-full max-w-6xl px-5 pb-12 text-sm text-graphite sm:px-8">
+      <p>
+        Built with Next.js and TypeScript. The{" "}
+        <a href={`${site.links.github}/nextjs-portfolio`} className="underline hover:text-ink">
+          source is on GitHub
+        </a>
+        .
+      </p>
     </footer>
   );
 }
 
-function socialLinks() {
-  return [
-    { href: site.links.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-    { href: site.links.github, label: "GitHub", Icon: GitHubIcon },
-    { href: site.links.email && `mailto:${site.links.email}`, label: "Email", Icon: MailIcon },
-    { href: site.links.resume, label: "Résumé", Icon: ArrowUpRightIcon },
+/** Plain text links: LinkedIn first, since that's where recruiters reply. */
+export function ContactLinks() {
+  const links = [
+    { href: site.links.linkedin, label: "LinkedIn" },
+    { href: site.links.github, label: "GitHub" },
+    { href: site.links.email && `mailto:${site.links.email}`, label: "Email" },
+    { href: site.links.resume, label: "Résumé" },
   ].filter((l) => l.href);
-}
-
-/** "buttons" for the hero/contact, "icons" for the footer. */
-export function SocialLinks({ variant = "buttons" }: { variant?: "buttons" | "icons" }) {
-  const links = socialLinks();
-
-  if (variant === "icons") {
-    return (
-      <ul className="flex gap-2">
-        {links.map(({ href, label, Icon }) => (
-          <li key={label}>
-            <a
-              href={href}
-              aria-label={label}
-              rel="me"
-              className="grid size-9 place-items-center rounded-full border border-border text-muted transition hover:border-accent hover:text-foreground"
-            >
-              <Icon />
-            </a>
-          </li>
-        ))}
-      </ul>
-    );
-  }
 
   return (
-    <ul className="flex flex-wrap gap-3">
-      {links.map(({ href, label, Icon }) => (
-        <li key={label}>
-          <a
-            href={href}
-            rel="me"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent"
-          >
-            <Icon />
-            {label}
+    <ul className="flex flex-wrap gap-x-6 gap-y-2">
+      {links.map((l) => (
+        <li key={l.label}>
+          <a href={l.href} rel="me" className="font-medium text-ultramarine underline hover:text-ink">
+            {l.label}
           </a>
         </li>
       ))}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ProjectCard } from "@/components/ProjectCard";
+import { RepoTable } from "@/components/RepoTable";
 import { getProjects } from "@/lib/github";
 import { searchProjects } from "@/lib/projects";
 
@@ -31,25 +31,22 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage(props: PageProps<"/projects">) {
   return (
-    <section className="pt-16 sm:pt-20">
-      <p className="font-mono text-xs font-medium tracking-widest text-accent">PROJECTS /</p>
-      <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-        Things I&apos;ve <span className="text-gradient">built</span>
-      </h1>
-      <p className="mt-2 text-muted">
-        Pulled from the GitHub REST API and refreshed every hour.
+    <section className="pt-14 sm:pt-20">
+      <h1 className="type-display text-[clamp(2.75rem,8vw,5.5rem)]">Repositories</h1>
+      <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-graphite">
+        My public GitHub repositories, read from the GitHub REST API and refreshed every hour.
       </p>
 
-      <form action="/projects" role="search" className="mt-6 flex gap-2">
+      <form action="/projects" role="search" className="mt-8 flex max-w-xl gap-2">
         <label htmlFor="q" className="sr-only">
-          Search projects
+          Search repositories
         </label>
         <Suspense fallback={<SearchInput />}>
           <SearchInputWithValue searchParams={props.searchParams} />
         </Suspense>
         <button
           type="submit"
-          className="bg-gradient-accent rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+          className="rounded-md bg-ink px-5 py-2.5 font-medium text-paper hover:bg-ultramarine"
         >
           Search
         </button>
@@ -69,8 +66,8 @@ function SearchInput({ defaultValue = "" }: { defaultValue?: string }) {
       name="q"
       type="search"
       defaultValue={defaultValue}
-      placeholder="Try: typescript, ui, react"
-      className="w-full rounded-full border border-border bg-card px-5 py-2.5 text-sm outline-none backdrop-blur transition focus:border-accent focus:ring-4 focus:ring-accent/15"
+      placeholder="typescript, ui, react"
+      className="w-full rounded-md border border-rule bg-surface px-4 py-2.5 placeholder:text-graphite focus:border-ultramarine focus:outline-none"
     />
   );
 }
@@ -90,32 +87,20 @@ async function Results({ searchParams }: Pick<PageProps<"/projects">, "searchPar
   return (
     <>
       <h2 className="sr-only">Results</h2>
-      <p className="mt-6 text-sm text-muted" aria-live="polite">
+      <p className="mb-3 mt-8 text-graphite" aria-live="polite">
         {query
           ? `${projects.length} result${projects.length === 1 ? "" : "s"} for "${query}"`
-          : `${projects.length} projects`}
+          : `${projects.length} repositories`}
       </p>
       {projects.length > 0 ? (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <RepoTable projects={projects} caption="GitHub repositories" />
       ) : (
-        <p className="mt-4">No projects match that search.</p>
+        <p>No repositories match that search.</p>
       )}
     </>
   );
 }
 
 function ResultsSkeleton() {
-  return (
-    <ul className="mt-10 grid gap-4 sm:grid-cols-2" aria-hidden="true">
-      {Array.from({ length: 4 }, (_, i) => (
-        <li key={i} className="h-52 animate-pulse rounded-2xl bg-chip" />
-      ))}
-    </ul>
-  );
+  return <div className="mt-16 h-72 animate-pulse rounded-md bg-surface" aria-hidden="true" />;
 }

@@ -1,105 +1,111 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Components only use these names (bg-card, text-muted,
- * border-border…), so the whole theme changes from this one block.
- * The theme is set on <html data-theme> by the inline script in layout.tsx;
+ * Design tokens. Components only use these names, so the theme changes here.
+ *
+ *   paper       page background (cool grey-white)
+ *   ink         text
+ *   rule        table grid lines; nowhere else
+ *   graphite    secondary text
+ *   highlighter the sorted column and hovered row, like a marker on a printout
+ *   ultramarine links, sort indicator, focus ring
+ *
+ * <html data-theme> is set by the inline script in layout.tsx before paint;
  * the media query is the fallback when JavaScript is off.
  */
 :root,
 [data-theme="light"] {
-  --background: #f8f8fb;
-  --foreground: #0f1222;
-  --muted: #555e70;
-  --border: #e4e4ec;
-  --card: #ffffff;
-  --chip: #f1f0f7;
-  --accent: #6d28d9;
-  --accent-2: #0e7490;
-  --glow-1: rgb(139 92 246 / 0.18);
-  --glow-2: rgb(34 211 238 / 0.14);
-  --grid: rgb(15 18 34 / 0.05);
+  --paper: #f5f6f3;
+  --surface: #fcfcfa;
+  --ink: #16181c;
+  --rule: #d8dbd3;
+  --graphite: #5c6169;
+  --highlighter: #f2e27a;
+  --ultramarine: #2a35d6;
+  --hl-col: color-mix(in srgb, var(--highlighter) 32%, var(--surface));
+  --hl-row: color-mix(in srgb, var(--highlighter) 62%, var(--surface));
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --background: #07080f;
-    --foreground: #e8eaf2;
-    --muted: #9aa3b5;
-    --border: rgb(255 255 255 / 0.09);
-    --card: rgb(255 255 255 / 0.035);
-    --chip: rgb(255 255 255 / 0.06);
-    --accent: #a78bfa;
-    --accent-2: #22d3ee;
-    --glow-1: rgb(139 92 246 / 0.28);
-    --glow-2: rgb(34 211 238 / 0.16);
-    --grid: rgb(255 255 255 / 0.045);
+    --paper: #1e2024;
+    --surface: #25282d;
+    --ink: #ecede8;
+    --rule: #3a3d43;
+    --graphite: #a5aab2;
+    --highlighter: #f2e27a;
+    --ultramarine: #9aa2ff;
+    --hl-col: color-mix(in srgb, var(--highlighter) 9%, var(--surface));
+    --hl-row: color-mix(in srgb, var(--highlighter) 17%, var(--surface));
     color-scheme: dark;
   }
 }
 
 [data-theme="dark"] {
-  --background: #07080f;
-  --foreground: #e8eaf2;
-  --muted: #9aa3b5;
-  --border: rgb(255 255 255 / 0.09);
-  --card: rgb(255 255 255 / 0.035);
-  --chip: rgb(255 255 255 / 0.06);
-  --accent: #a78bfa;
-  --accent-2: #22d3ee;
-  --glow-1: rgb(139 92 246 / 0.28);
-  --glow-2: rgb(34 211 238 / 0.16);
-  --grid: rgb(255 255 255 / 0.045);
+  --paper: #1e2024;
+  --surface: #25282d;
+  --ink: #ecede8;
+  --rule: #3a3d43;
+  --graphite: #a5aab2;
+  --highlighter: #f2e27a;
+  --ultramarine: #9aa2ff;
+  --hl-col: color-mix(in srgb, var(--highlighter) 9%, var(--surface));
+  --hl-row: color-mix(in srgb, var(--highlighter) 17%, var(--surface));
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-card: var(--card);
-  --color-chip: var(--chip);
-  --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-rule: var(--rule);
+  --color-graphite: var(--graphite);
+  --color-highlighter: var(--highlighter);
+  --color-ultramarine: var(--ultramarine);
+  --font-sans: var(--font-archivo);
+}
+
+/*
+ * One family, three widths (Archivo's wdth axis, 62–125):
+ * wide for the name, normal for reading, semi-condensed for table data.
+ */
+.type-display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+.type-data {
+  font-variation-settings: "wdth" 88;
+  font-variant-numeric: tabular-nums;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky header */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  font-variation-settings: "wdth" 100;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ultramarine);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-/* Soft glow + fading grid behind the top of every page. Pure CSS, no images. */
-.hero-backdrop {
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 0%, var(--glow-1), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 85% 10%, var(--glow-2), transparent 70%),
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px;
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
-}
-
-.text-gradient {
-  background: linear-gradient(100deg, var(--foreground) 10%, var(--accent) 55%, var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.bg-gradient-accent {
-  background-image: linear-gradient(100deg, var(--accent), var(--accent-2));
+  background: var(--highlighter);
+  color: #16181c;
 }
 
 /* Theme toggle icon: shows the theme you'd switch TO. */
@@ -118,22 +124,66 @@ body {
   display: none;
 }
 
-/* Makes the whole project card clickable via the title link's ::after. */
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+/* ---------- Data tables (hero table and repo tables) ---------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+.data-table th,
+.data-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+  vertical-align: top;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--graphite);
+  border-bottom-color: var(--ink);
+  white-space: nowrap;
+}
+.data-table tbody tr:last-child td,
+.data-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+/* Column pinning: the first column stays put when the table scrolls sideways. */
+.data-table .pinned {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: inset -1px 0 0 var(--rule);
+}
+.data-table thead .pinned {
+  z-index: 3;
+}
+.data-table td[data-sorted],
+.data-table th[data-sorted] {
+  background: var(--hl-col);
+}
+.data-table tbody tr:hover > * {
+  background: var(--hl-row);
+}
+
+/* Rows glide to their new place after a sort (View Transitions API). */
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }

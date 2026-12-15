@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// One variable family; the wdth axis (62–125) gives the wide display name and
+// the semi-condensed table type without loading a second font.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
 /**
  * Site-wide defaults. Child pages override title/description and the
@@ -50,8 +51,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f8fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#07080f" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#1e2024" },
   ],
 };
 
@@ -60,25 +61,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // data-theme is added by themeScript before React hydrates, hence suppressHydrationWarning.
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${archivo.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="relative flex min-h-screen flex-col font-sans">
-        <div
-          aria-hidden="true"
-          className="hero-backdrop pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px]"
-        />
+      <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-highlighter focus:px-3 focus:py-2 focus:text-[#16181c]"
         >
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5">
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
           {children}
         </main>
         <SiteFooter />

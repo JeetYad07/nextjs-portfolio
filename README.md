@@ -12,9 +12,9 @@ My personal portfolio, built to show how I approach a production Next.js site: s
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
-| `/` | 100 | 100 | 100 | 100 |
-| `/projects` | 96–100 | 100 | 100 | 100 |
-| `/projects/[slug]` | 100 | 100 | 100 | 100 |
+| `/` | 99 | 100 | 100 | 100 |
+| `/projects` | 99 | 100 | 100 | 100 |
+| `/projects/[slug]` | 97 | 100 | 100 | 100 |
 
 <!-- TODO: after deploying, run Lighthouse on the live URL (Chrome DevTools → Lighthouse) and add a screenshot at docs/lighthouse.png -->
 
@@ -22,11 +22,32 @@ My personal portfolio, built to show how I approach a production Next.js site: s
 
 - **Next.js 16** (App Router, React Server Components, Cache Components)
 - **TypeScript** (strict mode)
-- **Tailwind CSS v4** with a token-based theme: light and dark mode follow the OS setting, plus a toggle that's saved per visitor and applied before first paint (no flash, no hydration mismatch, zero icon-library weight)
+- **Tailwind CSS v4** with a small token-based theme (light and dark), and **Archivo** loaded once through `next/font` with its width axis
 - **GitHub REST API** as the data source for projects
 - **Jest + React Testing Library** for unit and component tests
 - **GitHub Actions** CI: lint → type-check → test → build
 - Deployed on **Vercel**
+
+## Design
+
+The site is built around what I actually do at work: data-heavy interfaces. So the hero isn't a stats banner, it's a working table of things I've built:
+
+- **Sortable columns** with `aria-sort`, keyboard-operable header buttons and a live region that announces the new order
+- **Column pinning**: on a phone the table scrolls sideways and the project column stays put (`position: sticky`)
+- **Animated re-sorting** with the View Transitions API, skipped when the visitor prefers reduced motion. It's the only motion on the page, and it only runs when someone clicks.
+
+Everything else stays quiet so the table carries the page:
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| Paper | `#F5F6F3` | background |
+| Ink | `#16181C` | text |
+| Rule | `#D8DBD3` | table grid lines, and nowhere else |
+| Graphite | `#5C6169` | secondary text |
+| Highlighter | `#F2E27A` | the sorted column and hovered row |
+| Ultramarine | `#2A35D6` | links, sort indicator, focus ring |
+
+**Type** is one variable family, Archivo, at three widths: wide and heavy (`wdth 125`) for the name, normal for reading, and semi-condensed with tabular figures (`wdth 88`) for table data so numbers line up. Dark mode follows the OS, and the toggle is saved per visitor and applied before first paint, so there's no flash and no hydration mismatch.
 
 ## Rendering strategy (and why)
 
@@ -80,12 +101,13 @@ src/
     projects/[slug]/page.tsx# detail (SSG + generateMetadata + JSON-LD)
     sitemap.ts  robots.ts  opengraph-image.tsx  not-found.tsx
     api/revalidate/route.ts # on-demand revalidation
-  components/               # ProjectCard, SiteHeader/Footer
+  components/               # BuiltTable (sortable, client), RepoTable, SiteHeader/Footer, ThemeToggle
   lib/
     site.ts                 # ← all personal content lives here
     github.ts               # cached data fetching ('use cache')
     projects.ts             # pure helpers (normalise, sort, search), unit tested
     json-ld.tsx             # schema.org builders + safe serialiser
+    sort.ts                 # generic, stable, null-safe table sorting
 __tests__/                  # Jest + React Testing Library
 ```
 
@@ -127,6 +149,8 @@ npm test
 
 - `projects.test.ts`: slugging, normalising the GitHub API shape, filtering forks and archived repos, sorting, search and featured selection
 - `json-ld.test.ts`: schema.org output and XSS-safe serialisation
-- `ProjectCard.test.tsx`: rendering, links and conditional badges, queried by role the way a user or screen reader would find them
+- `sort.test.ts`: locale-aware text sorting, numeric sorting, nulls always last, direction toggling
+- `BuiltTable.test.tsx`: clicking and keyboard-sorting columns, `aria-sort` state, the screen-reader announcement, all with `user-event` and queried by role, the way a user or screen reader finds them
+- `RepoTable.test.tsx`: links to detail pages, machine-readable dates, missing-language fallback
 
 Async server components are best covered end to end (Playwright). That's the next step.

@@ -5,7 +5,9 @@
 export const site = {
   name: "Jeet Bahadur",
   jobTitle: "Senior Frontend Developer",
-  role: "Senior Frontend Developer · React · TypeScript · Next.js",
+  role: "Senior Frontend Developer, React and TypeScript",
+  /** The hero statement: what you do, for whom. */
+  headline: "I build the data-heavy React interfaces that enterprise teams work in all day.",
   shortBio:
     "Senior frontend developer with 4.5 years of experience building production web apps with React and TypeScript, currently delivering enterprise applications for Mercedes-Benz at MSG Global Solutions.",
   location: "Bengaluru, India",
@@ -18,14 +20,80 @@ export const site = {
     email: "", // optional: shown publicly as a mailto link if set
     resume: "", // optional, e.g. "/resume.pdf" (put the file in /public)
   },
-  /** Shows the "Open to new roles" badge in the hero. Set to false to hide it. */
+  /** Adds "open to new roles" to the hero and contact text. Set to false to hide it. */
   openToWork: true,
-  highlights: [
-    { value: "4.5+", label: "Years building with React & TypeScript" },
-    { value: "1,000+", label: "Active users on a platform I built" },
-    { value: "~90%", label: "Manual effort removed by that platform" },
-    { value: "~40%", label: "Annual cost savings from automation" },
+
+  /**
+   * The hero table. `metric` is the headline number behind `result` (percent
+   * of manual work removed), used when sorting by Result; null sorts last.
+   */
+  built: [
+    {
+      id: "bidding",
+      project: "Bidding Management Platform",
+      company: "CGI",
+      stack: "React, TypeScript, Node.js, Express",
+      result: "1,000+ active users, about 90% less manual effort",
+      metric: 90,
+    },
+    {
+      id: "timesheet",
+      project: "Timesheet Process Automation",
+      company: "CGI",
+      stack: "React, Node.js, TypeScript, SQL",
+      result: "About 80% less manual processing, about 40% annual cost savings",
+      metric: 80,
+    },
+    {
+      id: "monitoring",
+      project: "Monitoring automation",
+      company: "CGI",
+      stack: "Node.js, Grafana",
+      result: "About 60% less manual intervention",
+      metric: 60,
+    },
+    {
+      id: "mercedes",
+      project: "Enterprise apps for Mercedes-Benz",
+      company: "MSG Global Solutions",
+      stack: "React, TypeScript, Material UI",
+      result: "Complex business workflows, forms and data-driven screens",
+      metric: null,
+    },
+    {
+      id: "tables",
+      project: "Reusable data-table components",
+      company: "MSG Global Solutions",
+      stack: "Material React Table, TypeScript",
+      result: "Sorting, column pinning, sticky headers, configurable columns",
+      metric: null,
+    },
+    {
+      id: "codegen",
+      project: "AI-assisted code generation",
+      company: "MSG Global Solutions",
+      stack: "JSON Schema, TypeScript, ESLint, Jest",
+      result: "Generated code is type-checked, linted and tested before review",
+      metric: null,
+    },
+    {
+      id: "calendar",
+      project: "Corporate Calendar Dashboard",
+      company: "CGI",
+      stack: "React, TypeScript, Node.js, PostgreSQL, Material UI",
+      result: "Streamlined operational workflows",
+      metric: null,
+    },
+    {
+      id: "portfolio",
+      project: "This portfolio",
+      company: "Personal",
+      stack: "Next.js, TypeScript, Jest",
+      result: "Lighthouse 100 for accessibility, best practices and SEO",
+      metric: null,
+    },
   ],
+
   skillGroups: [
     {
       title: "Frontend",
@@ -43,11 +111,11 @@ export const site = {
       ],
     },
     {
-      title: "Frontend engineering",
+      title: "Engineering",
       skills: [
         "Component architecture",
         "State management",
-        "SSR / SSG / ISR",
+        "SSR, SSG and ISR",
         "Technical SEO",
         "Core Web Vitals",
         "REST API integration",
@@ -55,14 +123,16 @@ export const site = {
       ],
     },
     {
-      title: "Testing & quality",
+      title: "Testing",
       skills: ["Jest", "React Testing Library", "ESLint", "Prettier", "Chrome DevTools"],
     },
     {
-      title: "Backend & DevOps",
+      title: "Backend and DevOps",
       skills: ["Node.js", "Express", "PostgreSQL", "Docker", "Azure", "GitHub Actions", "CI/CD"],
     },
   ],
+
+  /** Bullets here add what the table doesn't already say. */
   experience: [
     {
       company: "MSG Global Solutions",
@@ -70,12 +140,10 @@ export const site = {
       period: "Mar 2025 – Present",
       location: "Bengaluru, India",
       points: [
-        "Build enterprise web applications for Mercedes-Benz with React, TypeScript and Material UI, delivering complex business workflows, forms and data-driven interfaces.",
-        "Designed reusable data-intensive table components with Material React Table: sorting, column pinning, sticky headers and configurable columns for large datasets.",
-        "Refactored the frontend from class to functional components and separated state logic, selectors, table configuration and styling to improve maintainability.",
-        "Contributed to an AI-assisted code-generation platform, adding JSON Schema validation plus automated TypeScript, ESLint, Prettier and Jest checks on generated code.",
+        "Build enterprise web applications for Mercedes-Benz in React, TypeScript and Material UI.",
+        "Moved the frontend from class to function components, and split state logic, selectors, table configuration and styling into separate layers.",
+        "Built shared workflows for validation, search and filtering, status-based actions, file upload and export, and user preferences.",
       ],
-      tech: ["React", "TypeScript", "Material UI", "Material React Table", "REST APIs", "Jest"],
     },
     {
       company: "CGI",
@@ -83,12 +151,9 @@ export const site = {
       period: "Jun 2022 – Mar 2025",
       location: "Bengaluru, India",
       points: [
-        "Built a full-stack Bidding Management Platform with React, TypeScript, Node.js and Express, used by 1,000+ active users and cutting manual effort by about 90%.",
-        "Developed a Timesheet Process Automation tool that reduced manual processing by about 80% and contributed to roughly 40% annual cost savings.",
-        "Built a Corporate Calendar Dashboard with React, TypeScript, Node.js, PostgreSQL and Material UI to streamline operational workflows.",
-        "Created Node.js monitoring automation integrated with Grafana, reducing manual intervention by about 60%.",
+        "Built full-stack tools with React, TypeScript, Node.js and Express that replaced manual business processes.",
+        "Designed reusable React components backed by Redux and REST APIs for complex, data-driven workflows.",
       ],
-      tech: ["React", "TypeScript", "Redux", "Node.js", "Express", "PostgreSQL"],
     },
   ],
   education: {
@@ -101,3 +166,4 @@ export const site = {
 } as const;
 
 export type Site = typeof site;
+export type BuiltItem = (typeof site.built)[number];

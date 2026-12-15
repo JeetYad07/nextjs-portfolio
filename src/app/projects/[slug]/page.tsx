@@ -51,68 +51,55 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   const project = await getProject(slug);
   if (!project) notFound();
 
+  const facts = [
+    { label: "Language", value: project.language ?? "None" },
+    { label: "Stars", value: String(project.stars) },
+    { label: "Forks", value: String(project.forks) },
+    {
+      label: "Last updated",
+      value: (
+        <time dateTime={project.updatedAt}>{dateFormat.format(new Date(project.updatedAt))}</time>
+      ),
+    },
+    ...(project.topics.length > 0 ? [{ label: "Topics", value: project.topics.join(", ") }] : []),
+  ];
+
   return (
-    <article className="pt-16 sm:pt-20">
+    <article className="max-w-[68ch] pt-14 sm:pt-20">
       <JsonLdScript data={projectJsonLd(project)} />
 
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/projects" className="hover:text-foreground">
-          ← All projects
+      <nav aria-label="Breadcrumb">
+        <Link href="/projects" className="text-graphite underline hover:text-ink">
+          All repositories
         </Link>
       </nav>
 
-      <h1 className="text-gradient mt-6 text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
-      <p className="mt-3 text-lg text-muted">{project.description}</p>
+      <h1 className="type-display mt-6 text-[clamp(2.5rem,7vw,4.5rem)]">{project.name}</h1>
+      <p className="mt-6 text-xl leading-relaxed">{project.description}</p>
 
-      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border text-sm sm:grid-cols-4">
-        <div className="bg-card p-5">
-          <dt className="text-muted">Language</dt>
-          <dd className="mt-1 text-lg font-semibold">{project.language ?? "N/A"}</dd>
-        </div>
-        <div className="bg-card p-5">
-          <dt className="text-muted">Stars</dt>
-          <dd className="mt-1 text-lg font-semibold">{project.stars}</dd>
-        </div>
-        <div className="bg-card p-5">
-          <dt className="text-muted">Forks</dt>
-          <dd className="mt-1 text-lg font-semibold">{project.forks}</dd>
-        </div>
-        <div className="bg-card p-5">
-          <dt className="text-muted">Last updated</dt>
-          <dd className="mt-1 text-lg font-semibold">
-            <time dateTime={project.updatedAt}>
-              {dateFormat.format(new Date(project.updatedAt))}
-            </time>
-          </dd>
-        </div>
+      <dl className="type-data mt-10 grid grid-cols-[9rem_1fr] border-t border-rule text-[15px]">
+        {facts.map((fact) => (
+          <div key={fact.label} className="contents">
+            <dt className="border-b border-rule py-3 text-graphite">{fact.label}</dt>
+            <dd className="border-b border-rule py-3">{fact.value}</dd>
+          </div>
+        ))}
       </dl>
 
-      {project.topics.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Topics">
-          {project.topics.map((topic) => (
-            <li key={topic} className="rounded-full border border-border bg-chip px-3 py-1 text-xs font-medium">
-              {topic}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a
-          href={project.repoUrl}
-          className="bg-gradient-accent rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
-        >
-          View code on GitHub
-        </a>
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            className="rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-accent"
-          >
-            Live demo
+      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg">
+        <li>
+          <a href={project.repoUrl} className="font-medium text-ultramarine underline hover:text-ink">
+            View the code on GitHub
           </a>
+        </li>
+        {project.liveUrl && (
+          <li>
+            <a href={project.liveUrl} className="font-medium text-ultramarine underline hover:text-ink">
+              Open the live demo
+            </a>
+          </li>
         )}
-      </div>
+      </ul>
     </article>
   );
 }
