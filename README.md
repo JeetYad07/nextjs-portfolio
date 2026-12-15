@@ -1,4 +1,4 @@
-# Jeet Yadav: Portfolio (Next.js + TypeScript)
+# Jeet Bahadur: Portfolio (Next.js + TypeScript)
 
 My personal portfolio, built to show how I approach a production Next.js site: server components, a deliberate rendering strategy for each route, technical SEO, accessibility and tests.
 
@@ -57,7 +57,7 @@ export async function getProjects() {
 
 ## SEO checklist
 
-- [x] Per-page `title`, `description` and canonical URL through the Metadata API (`metadata` / `generateMetadata`), with a title template (`%s | Jeet Yadav`)
+- [x] Per-page `title`, `description` and canonical URL through the Metadata API (`metadata` / `generateMetadata`), with a title template (`%s | Jeet Bahadur`)
 - [x] Open Graph and Twitter cards, plus a **generated OG image** (`app/opengraph-image.tsx`)
 - [x] `sitemap.xml` built from the project data, and `robots.txt`
 - [x] **JSON-LD** structured data: `Person` on the home page, `SoftwareSourceCode` on each project, escaped against `</script>` injection

@@ -17,9 +17,12 @@ export function personJsonLd(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    jobTitle: "Frontend Engineer",
+    jobTitle: site.jobTitle,
     description: site.shortBio,
     url: site.url,
+    worksFor: { "@type": "Organization", name: site.experience[0].company },
+    alumniOf: { "@type": "CollegeOrUniversity", name: site.education.school },
+    address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
     sameAs,
     knowsAbout: site.skills,
   };

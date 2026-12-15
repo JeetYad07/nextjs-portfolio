@@ -22,8 +22,9 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   keywords: [
-    "Frontend Engineer",
+    "Senior Frontend Developer",
     "React Developer",
+    "Bengaluru",
     "Next.js Developer",
     "TypeScript",
     "Portfolio",

@@ -45,21 +45,40 @@ export default async function HomePage() {
         <h2 id="exp-heading" className="text-2xl font-semibold">
           Experience
         </h2>
-        <ol className="mt-4 space-y-6">
+        <ol className="mt-4 space-y-8">
           {site.experience.map((job) => (
             <li key={`${job.company}-${job.period}`} className="border-l-2 border-border pl-4">
-              <p className="font-medium">
+              <h3 className="font-medium">
                 {job.title} · {job.company}
+              </h3>
+              <p className="text-sm text-muted">
+                {job.period} · {job.location}
               </p>
-              <p className="text-sm text-muted">{job.period}</p>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
                 {job.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
+              <ul className="mt-3 flex flex-wrap gap-2 text-xs" aria-label={`Tech used at ${job.company}`}>
+                {job.tech.map((t) => (
+                  <li key={t} className="rounded-full bg-chip px-2.5 py-1">
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="edu-heading" className="py-8">
+        <h2 id="edu-heading" className="text-2xl font-semibold">
+          Education
+        </h2>
+        <p className="mt-4 font-medium">{site.education.degree}</p>
+        <p className="text-sm text-muted">
+          {site.education.school} · {site.education.period}
+        </p>
       </section>
 
       <section aria-labelledby="projects-heading" className="py-8">
